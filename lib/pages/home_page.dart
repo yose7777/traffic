@@ -7,6 +7,7 @@ import '../service/api_service.dart';
 import '../widgets/index.dart';
 import 'config_page.dart';
 import 'ui.dart';
+import '../widgets/delay_chart.dart';
 
 // ================= HOME PAGE =================
 class HomePage extends StatefulWidget {
@@ -248,21 +249,33 @@ class _HomePageState extends State<HomePage>
         ),
 
         // Camera List
-        Expanded(
-          child: ListView.builder(
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            itemCount: 4,
-            itemBuilder: (context, index) {
-              final cameraId = index + 1;
-              final cameraData = _trafficData["$cameraId"] ?? {};
-              return CameraCard(
-                cameraId: cameraId,
-                cameraData: cameraData,
-                onEmergencyPressed: () => _handleEmergency(cameraId),
-              );
-            },
-          ),
+  Expanded(
+  child: ListView(
+    padding: EdgeInsets.symmetric(horizontal: 20),
+    children: [
+      // CAMERA LIST
+      for (int i = 0; i < 4; i++)
+        Builder(
+          builder: (context) {
+            final id = i + 1;
+            final data = _trafficData["$id"] ?? {};
+            return CameraCard(
+              cameraId: id,
+              cameraData: data,
+              onEmergencyPressed: () => _handleEmergency(id),
+            );
+          },
         ),
+
+      SizedBox(height: 16),
+
+      // 🔥 INI YANG KURANG DARI TADI
+      DelayChart(),
+
+      SizedBox(height: 40),
+    ],
+  ),
+),
       ],
     );
   }

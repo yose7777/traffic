@@ -206,7 +206,8 @@ class _SmoothCardScrollState extends State<SmoothCardScroll>
 
   return Scaffold(
     backgroundColor: AppColors.lightGray,
-      body: Container(
+body: Container(
+  color: AppColors.lightGray,
    decoration: BoxDecoration(
   color: Colors.white.withOpacity(0.7),
   borderRadius: BorderRadius.circular(30),
@@ -284,8 +285,8 @@ class _SmoothCardScrollState extends State<SmoothCardScroll>
                                 borderRadius: BorderRadius.circular(22),
                                 gradient: LinearGradient(
                                 colors: [
-  AppColors.success.withValues(alpha: 0.2),
-  AppColors.success.withValues(alpha: 0.1),
+Colors.grey.withValues(alpha: 0.2),
+Colors.grey.withValues(alpha: 0.1),
 ],
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
